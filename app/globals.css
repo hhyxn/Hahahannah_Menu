@@ -1,0 +1,315 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #fff9ec;
+  color: #3b2a1a;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.page {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 48px 20px 80px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 48px;
+  padding-bottom: 24px;
+  border-bottom: 3px double #e0b23c;
+}
+
+.header h1 {
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  letter-spacing: 0.04em;
+}
+
+.header p {
+  margin-top: 8px;
+  color: #9a7420;
+  text-transform: uppercase;
+  letter-spacing: 0.35em;
+}
+
+.menu {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+  gap: 28px;
+}
+
+.dish {
+  background: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(59, 42, 26, 0.1);
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  display: grid;
+  place-items: center;
+  background: #fbeab5;
+  color: #9a7420;
+  font-style: italic;
+}
+
+.photo img {
+  object-fit: cover;
+}
+
+.details {
+  display: grid;
+  gap: 10px;
+  padding: 18px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.section + .section {
+  margin-top: 64px;
+}
+
+.section h2 {
+  margin-bottom: 24px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #e0b23c;
+  font-size: 2rem;
+  text-align: center;
+}
+
+.group + .group {
+  margin-top: 40px;
+}
+
+.group h3 {
+  margin-bottom: 16px;
+  color: #9a7420;
+  font-size: 1.4rem;
+  font-weight: normal;
+  font-style: italic;
+}
+
+.dish h4 {
+  font-size: 1.3rem;
+  font-weight: normal;
+}
+
+.price {
+  color: #9a7420;
+  font-size: 1.15rem;
+}
+
+button {
+  border: 1px solid #e0b23c;
+  border-radius: 999px;
+  background: #ffffff;
+  color: inherit;
+  font: inherit;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #fbeab5;
+}
+
+.add {
+  background: #f6d365;
+  padding: 10px 18px;
+}
+
+.corner-button {
+  position: fixed;
+  top: 16px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  box-shadow: 0 4px 14px rgba(59, 42, 26, 0.15);
+}
+
+.sidebar-button {
+  left: 16px;
+}
+
+.cart-button {
+  right: 16px;
+}
+
+.corner-button svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #b3411f;
+  color: #ffffff;
+  font-size: 0.8rem;
+  line-height: 22px;
+}
+
+/* Panels that open over the side of the page */
+.drawer {
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  border: 0;
+  background: #fff9ec;
+  color: inherit;
+  overscroll-behavior: contain;
+}
+
+.drawer::backdrop {
+  background: rgba(59, 42, 26, 0.45);
+}
+
+/* Stops the page from scrolling behind an open panel */
+html:has(.drawer[open]) {
+  overflow: hidden;
+}
+
+.cart {
+  margin: 0 0 0 auto;
+  width: min(380px, 100%);
+}
+
+.sidebar {
+  margin: 0 auto 0 0;
+  width: min(300px, 85%);
+}
+
+.drawer-panel {
+  min-height: 100%;
+  padding: 24px;
+}
+
+.drawer-header,
+.cart li,
+.total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.sidebar ul {
+  list-style: none;
+}
+
+.sidebar nav {
+  margin-top: 16px;
+}
+
+.sidebar a {
+  display: block;
+  padding: 12px 0;
+  border-bottom: 1px solid #f0dca0;
+  color: inherit;
+  font-size: 1.25rem;
+  text-decoration: none;
+}
+
+.sidebar ul ul a {
+  padding-left: 20px;
+  color: #9a7420;
+  font-size: 1.1rem;
+  font-style: italic;
+}
+
+.cart ul {
+  list-style: none;
+  margin-top: 16px;
+}
+
+.cart li {
+  padding: 14px 0;
+  border-bottom: 1px solid #f0dca0;
+  overflow-wrap: anywhere;
+}
+
+.cart h3 {
+  font-size: 1.05rem;
+  font-weight: normal;
+}
+
+.cart .drawer-header + p {
+  margin-top: 24px;
+}
+
+.quantity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.quantity button {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+}
+
+.total {
+  margin-top: 20px;
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+/* Keeps a heading clear of the corner buttons after jumping to it */
+.section,
+.group[id] {
+  scroll-margin-top: 84px;
+}
+
+.drawer-header button {
+  min-height: 44px;
+}
+
+/* Phones */
+@media (max-width: 600px) {
+  .page {
+    padding: 84px 16px 56px;
+  }
+
+  .header {
+    margin-bottom: 32px;
+  }
+
+  .corner-button {
+    top: 12px;
+    width: 48px;
+    height: 48px;
+  }
+
+  .sidebar-button {
+    left: 12px;
+  }
+
+  .cart-button {
+    right: 12px;
+  }
+
+  .section + .section {
+    margin-top: 44px;
+  }
+
+  .add {
+    min-height: 48px;
+  }
+}
