@@ -37,6 +37,10 @@ npm run start
 
 Run `npm run build` again after changing dishes or pictures.
 
+## Publish on GitHub Pages
+
+In the repository on GitHub, set **Settings → Pages → Source** to **GitHub Actions**. After that, every push to `main` updates https://hhyxn.github.io/Hahahannah_Menu/.
+
 ## View on your phone
 
 With the phone on the same Wi-Fi as your computer, stop `npm run dev`, run `npm run build` and `npm run start`, then open `http://YOUR-COMPUTER-IP:3000` on the phone. On a Mac, `ipconfig getifaddr en0` shows the IP address.

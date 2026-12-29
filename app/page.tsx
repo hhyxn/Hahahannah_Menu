@@ -23,7 +23,7 @@ function DishCard({ dish, folder }: { dish: Dish; folder: string }) {
       <div className="photo">
         {version !== null ? (
           <Image
-            src={`/template/${url}?v=${version}`}
+            src={`${process.env.NEXT_PUBLIC_BASE_PATH}/template/${url}?v=${version}`}
             alt={dish.name}
             fill
             sizes="(max-width: 600px) 100vw, 320px"
