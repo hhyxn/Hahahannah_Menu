@@ -1,23 +1,29 @@
-import { existsSync } from "node:fs";
+import { statSync } from "node:fs";
 import path from "node:path";
 import Image from "next/image";
 import { type Dish, formatPrice, menu, sectionId } from "@/data/menu";
 import { AddToCartButton, CartButton } from "./cart";
 import { Sidebar } from "./sidebar";
 
-function hasPhoto(file: string) {
-  return existsSync(path.join(process.cwd(), "public", "template", file));
+// Changes whenever the picture is replaced or cropped; null if there is no picture
+function photoVersion(file: string) {
+  const stats = statSync(path.join(process.cwd(), "public", "template", file), {
+    throwIfNoEntry: false,
+  });
+  return stats?.isFile() ? Math.round(stats.mtimeMs) : null;
 }
 
 function DishCard({ dish, folder }: { dish: Dish; folder: string }) {
   const file = `${folder}/${dish.photo}`;
+  const version = dish.photo ? photoVersion(file) : null;
+  const url = file.split("/").map(encodeURIComponent).join("/");
 
   return (
     <li className="dish">
       <div className="photo">
-        {dish.photo && hasPhoto(file) ? (
+        {version !== null ? (
           <Image
-            src={`/template/${file.split("/").map(encodeURIComponent).join("/")}`}
+            src={`/template/${url}?v=${version}`}
             alt={dish.name}
             fill
             sizes="(max-width: 600px) 100vw, 320px"

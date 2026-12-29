@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useSyncExternalStore } from "react";
-import { dishes, formatPrice } from "@/data/menu";
+import { dishes, formatPrice, type Price } from "@/data/menu";
 
 // Dish name -> quantity
 type Cart = Record<string, number>;
@@ -73,7 +73,15 @@ export function CartButton() {
     .filter((dish) => saved[dish.name] > 0)
     .map((dish) => ({ ...dish, quantity: saved[dish.name] }));
   const count = items.reduce((sum, item) => sum + item.quantity, 0);
-  const total = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  // Kisses add up with kisses, hugs with hugs, and so on
+  const totals = new Map<Price[1], number>();
+  for (const { price, quantity } of items) {
+    const [amount, currency] = price;
+    totals.set(currency, (totals.get(currency) ?? 0) + amount * quantity);
+  }
+  const total = Array.from(totals, ([currency, amount]) =>
+    formatPrice([amount, currency]),
+  ).join(" + ");
 
   return (
     <>
@@ -114,7 +122,7 @@ export function CartButton() {
                   <li key={item.name}>
                     <div>
                       <h3>{item.name}</h3>
-                      <p>{formatPrice(item.price * item.quantity)}</p>
+                      <p>{formatPrice([item.price[0] * item.quantity, item.price[1]])}</p>
                     </div>
                     <div className="quantity">
                       <button
@@ -136,7 +144,7 @@ export function CartButton() {
               </ul>
               <p className="total">
                 <span>Total</span>
-                <span>{formatPrice(total)}</span>
+                <span>{total}</span>
               </p>
             </>
           )}

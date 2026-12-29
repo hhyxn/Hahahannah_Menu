@@ -7,7 +7,13 @@
 body {
   background: #fff9ec;
   color: #3b2a1a;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-body), "Comic Sans MS", cursive;
+}
+
+h1,
+h2 {
+  font-family: var(--font-title), "Comic Sans MS", cursive;
+  font-weight: 400;
 }
 
 .page {
@@ -51,7 +57,7 @@ body {
 
 .photo {
   position: relative;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 4 / 5;
   display: grid;
   place-items: center;
   background: #fbeab5;
@@ -269,6 +275,7 @@ html:has(.drawer[open]) {
   margin-top: 20px;
   font-size: 1.25rem;
   font-weight: bold;
+  text-align: right;
 }
 
 /* Keeps a heading clear of the corner buttons after jumping to it */
